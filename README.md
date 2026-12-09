@@ -34,3 +34,20 @@ This tracker is the paper trail and scoreboard for that process.
 3. **End of shift:** check tab 2 for red (>48h) lines and chase them.
 4. **Once a day:** run the P1 on-hand query in Oracle and complete tab 3.
 5. **Weekly:** review tab 5 with the sponsor, export the CSVs and tick the week's review on tab 6.
+
+---
+
+# Seal Production Dashboard (Tier 1 / Tier 2)
+
+`seal-production-dashboard.html` is a single-file dashboard built from the **Seal Production Planner** workbook (`Seal_Prod_Planner_*.xlsx`).
+Open it in Edge or Chrome. It does not need a server or an internet connection.
+
+| Tab | Meeting | What it shows |
+|---|---|---|
+| Tier 1: Daily | Daily stand-up | The week's KPIs (planned, complete, kg attainment, in progress, not started, hold, SGR/adjusting, carried in), batches by status in process order, a **Needs attention** list (hold, SGR, adjusting, still to raise, shortage/priority/rework, repeat adjustments), line status with schedule +/-, and the full batch board, which you can filter by status or text |
+| Tier 2: Weekly review | Weekly review | KPIs compared with the 4-week average, kg completed vs planned, plan attainment against a target you can change, right first time, carry-over and holds, a line-by-week attainment heatmap, top items by kg and a weekly summary table |
+| Batch search | Either | Find any BX ref, item, fill ref or comment across every weekly sheet, then jump to that week |
+
+**Keeping it up to date:** click **Load updated planner (.xlsx)** and pick the latest planner. Each browser remembers the last file it loaded. **Use built-in data** switches back to the copy embedded in the file.
+
+**How the figures are worked out:** each weekly sheet (`W49-25` … `W51(p)`) is one week. *Complete* = STATUS "Complete". *Carried to next wk* = "CO 2 Nxt Wk". kg comes from the QTY column. *Right first time* = completed batches with No. ADJ blank or 0. *Carried in* = a BX ref that was also on an earlier week's plan.
